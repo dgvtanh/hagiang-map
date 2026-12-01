@@ -1,0 +1,11 @@
+{
+ "trips": [
+  {
+   "id": "hagiang-3n2d",
+   "title": "Hà Giang 3N2Đ",
+   "subtitle": "Hà Giang – Lô Lô Chải – Đồng Văn",
+   "file": "assets/trips/hagiang-3n2d.json",
+   "cover": "lolo"
+  }
+ ]
+}

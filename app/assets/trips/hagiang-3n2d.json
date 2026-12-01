@@ -1,0 +1,976 @@
+{
+ "id": "hagiang-3n2d",
+ "title": "Hà Giang 3N2Đ",
+ "subtitle": "Hà Giang – Lô Lô Chải – Đồng Văn",
+ "province": "Hà Giang (nay thuộc Tuyên Quang)",
+ "center": [
+  23.1,
+  105.18
+ ],
+ "zoom": 8.6,
+ "bounds": {
+  "south": 22.78,
+  "west": 104.9,
+  "north": 23.4,
+  "east": 105.48
+ },
+ "offlineZoom": {
+  "min": 6,
+  "max": 14
+ },
+ "days": {
+  "0": "Đêm 0 · Hà Nội → Hà Giang",
+  "1": "Ngày 1 · TP Hà Giang → Lô Lô Chải",
+  "2": "Ngày 2 · Lô Lô Chải → Đồng Văn",
+  "3": "Ngày 3 · Đồng Văn → Mèo Vạc → TP Hà Giang"
+ },
+ "photos": {
+  "km0": {
+   "f": "Hà Giang City.jpg",
+   "a": "Idan Robbins",
+   "l": "CC BY-SA 4.0"
+  },
+  "bacsum": {
+   "f": "Dốc Bắc Sum (46762031595).jpg",
+   "a": "Sketyl",
+   "l": "CC BY 2.0"
+  },
+  "congtroi": {
+   "f": "DuonglencongtroiQuanBa.jpg",
+   "a": "Thái Nhi",
+   "l": "Public domain"
+  },
+  "tamson": {
+   "f": "Thị trấn Tam Sơn - NKS.jpg",
+   "a": "NKSTTSSHNVN",
+   "l": "CC BY-SA 4.0"
+  },
+  "quanba": {
+   "f": "Quan Ba Hagiang.JPG",
+   "a": "Nguyen Thien Tao",
+   "l": "CC BY-SA 3.0"
+  },
+  "canty": {
+   "f": "Cán Tỷ, Quản Bạ, Hà Giang, Vietnam - panoramio.jpg",
+   "a": "trungydang",
+   "l": "CC BY 3.0"
+  },
+  "yenminh": {
+   "f": "Autumn comes on TerraceField-YenMinh HaGiang Vietnam.jpg",
+   "a": "BacLuong",
+   "l": "Public domain"
+  },
+  "thamma": {
+   "f": "Tham Ma pass - Dong Van.jpg",
+   "a": "NKSTTSSHNVN",
+   "l": "CC BY-SA 4.0"
+  },
+  "phocao": {
+   "f": "Center PhoCao-DongVan@HaGiang-2006.jpg",
+   "a": "BacLuong",
+   "l": "Public domain"
+  },
+  "pao": {
+   "f": "Nhà trình tường ở Lũng Cẩm - NKS.jpg",
+   "a": "NKSTTSSHNVN",
+   "l": "CC BY-SA 4.0"
+  },
+  "sungla": {
+   "f": "Sủng Là, Đồng Văn, Hà Giang, Vietnam - panoramio.jpg",
+   "a": "trungydang",
+   "l": "CC BY 3.0"
+  },
+  "lungcu": {
+   "f": "Lung Cu flag tower of Ha Giang in 2014 01.jpg",
+   "a": "Vuong Tri Binh",
+   "l": "CC BY-SA 4.0"
+  },
+  "lungcu2": {
+   "f": "Lá cờ Việt Nam trên đỉnh Cột cờ Lũng Cú.JPG",
+   "a": "Leminhel",
+   "l": "Public domain"
+  },
+  "lolo": {
+   "f": "Lô Lô Chải 2022 - NKS.jpg",
+   "a": "NKSTTSSHNVN",
+   "l": "CC BY-SA 4.0"
+  },
+  "dongvan": {
+   "f": "Dong Van old town.jpg",
+   "a": "HuangWending18072009",
+   "l": "CC0"
+  },
+  "dongvan2": {
+   "f": "Đồng Văn, Vietnam - 5.jpg",
+   "a": "Benjamin Smith",
+   "l": "CC BY-SA 4.0"
+  },
+  "cho": {
+   "f": "Covered market of Dong Van in 2014.jpg",
+   "a": "Vuong Tri Binh",
+   "l": "CC BY-SA 4.0"
+  },
+  "phocoffee": {
+   "f": "Pho Co Coffee in Dong Van.jpg",
+   "a": "Vuong Tri Binh",
+   "l": "CC BY-SA 4.0"
+  },
+  "phocoffee2": {
+   "f": "Cà phê phố cổ.jpg",
+   "a": "Khoitran1957",
+   "l": "CC BY-SA 4.0"
+  },
+  "pho": {
+   "f": "Dong Van-style chicken pho.jpg",
+   "a": "Vuong Tri Binh",
+   "l": "CC BY-SA 4.0"
+  },
+  "mapileng": {
+   "f": "Mã Pí Lèng Pass, Vietnam.jpg",
+   "a": "Hoach Le Dinh",
+   "l": "CC0"
+  },
+  "mapileng2": {
+   "f": "Đèo Mã Pí Lèng 2022.jpg",
+   "a": "NKSTTSSHNVN",
+   "l": "CC BY-SA 4.0"
+  },
+  "nhoque": {
+   "f": "Sông Nho Quế 2022 - NKS.jpg",
+   "a": "NKSTTSSHNVN",
+   "l": "CC BY-SA 4.0"
+  },
+  "meovac": {
+   "f": "Thị trấn Mèo Vạc.jpg",
+   "a": "Khoitran1957",
+   "l": "CC BY-SA 4.0"
+  },
+  "meovaccho": {
+   "f": "Mèo Vạc market - 05.jpg",
+   "a": "Benjamin Smith",
+   "l": "CC BY-SA 4.0"
+  },
+  "road": {
+   "f": "Road in Hà Giang province.jpg",
+   "a": "Benjamin Smith",
+   "l": "CC BY-SA 4.0"
+  }
+ },
+ "places": [
+  {
+   "id": "hostel",
+   "name": "Hostel TP Hà Giang (tour xếp)",
+   "cat": "stay",
+   "day": 0,
+   "lat": 22.8265,
+   "lng": 104.9875,
+   "desc": "Giường dorm nghỉ tạm 3h–7h sáng sau chuyến xe cabin đêm từ Hà Nội. 7h30 gặp HDV và xuất phát.",
+   "tip": "Tên hostel do tour Epic xếp, hỏi HDV. Muốn phòng riêng: phụ phí 300k/phòng 2 người.",
+   "photos": [
+    "km0"
+   ],
+   "approx": true
+  },
+  {
+   "id": "lolo-homestay",
+   "name": "Lolo Village Homestay",
+   "cat": "stay",
+   "day": 1,
+   "lat": 23.364,
+   "lng": 105.3108,
+   "desc": "Đêm 1. Homestay nhà trình tường ngay lối vào bản Lô Lô Chải, nhìn thẳng lên cột cờ Lũng Cú và ruộng bậc thang.",
+   "tip": "Tối có lẩu gà đen (tour bao). Sáng dậy sớm đi dạo bản lúc sương còn phủ.",
+   "photos": [
+    "lolo"
+   ],
+   "approx": true
+  },
+  {
+   "id": "epic-dongvan",
+   "name": "Epic Đồng Văn Hotel",
+   "cat": "stay",
+   "day": 2,
+   "lat": 23.2785,
+   "lng": 105.359,
+   "desc": "Đêm 2. Khách sạn 3 sao ở trung tâm thị trấn Đồng Văn, cách phố cổ khoảng 200 m, phòng đón nắng sớm.",
+   "tip": "Tối đi bộ ra phố cổ, không cần xe.",
+   "photos": [
+    "dongvan2"
+   ],
+   "approx": true
+  },
+  {
+   "id": "km0",
+   "name": "Cột mốc Km0 Hà Giang",
+   "cat": "sight",
+   "day": 1,
+   "lat": 22.8273,
+   "lng": 104.9842,
+   "desc": "Điểm bắt đầu và kết thúc cung đường QL4C. Check-in mở màn hành trình (và chốt hành trình ngày 3).",
+   "tip": "Sáng sớm vắng, chụp ảnh đẹp hơn.",
+   "photos": [
+    "km0",
+    "road"
+   ],
+   "approx": false
+  },
+  {
+   "id": "phochua",
+   "name": "Phở chua Hiền Lương",
+   "cat": "food",
+   "day": 1,
+   "lat": 22.8245,
+   "lng": 104.986,
+   "desc": "Phở chua đặc sản Hà Giang, khoảng 25–40k/tô. Tour cho ăn sáng bún vịt / phở bò tráng tay / phở chua lúc 8h30.",
+   "tip": "Nguồn ghi 2 địa chỉ (12 Bạch Đằng / 543 Nguyễn Trãi), mở Google Maps kiểm tra.",
+   "photos": [],
+   "approx": true
+  },
+  {
+   "id": "bacsum",
+   "name": "Dốc Bắc Sum",
+   "cat": "sight",
+   "day": 1,
+   "lat": 22.9882,
+   "lng": 104.9359,
+   "desc": "Con dốc uốn nhiều tầng đầu tiên trên QL4C, nhìn xuống thung lũng ruộng ngô.",
+   "tip": "Dốc dài, đi số thấp, nhường xe tải.",
+   "photos": [
+    "bacsum"
+   ],
+   "approx": false
+  },
+  {
+   "id": "congtroi",
+   "name": "Cổng trời Quản Bạ",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.0493,
+   "lng": 104.993,
+   "desc": "Đèo cao khoảng 1.500 m, điểm dừng ngắm toàn cảnh thung lũng Tam Sơn.",
+   "tip": "Hay có sương mù buổi sáng, mặc thêm áo gió.",
+   "photos": [
+    "congtroi",
+    "quanba"
+   ],
+   "approx": false
+  },
+  {
+   "id": "nuidoi",
+   "name": "Núi đôi Cô Tiên",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.07,
+   "lng": 104.999,
+   "desc": "Hai quả núi tròn cân đối giữa thung lũng Tam Sơn, gắn với truyền thuyết nàng tiên.",
+   "tip": "Đẹp nhất mùa lúa chín (tháng 9–10) và mùa tam giác mạch.",
+   "photos": [
+    "tamson"
+   ],
+   "approx": true
+  },
+  {
+   "id": "canty",
+   "name": "Cây cô đơn – dốc Cán Tỷ",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.12,
+   "lng": 105.03,
+   "desc": "Cây nghiến cổ thụ đứng chênh vênh trên vách đá, trên cung đường mới Quản Bạ – Yên Minh (gần trường mầm non Lao Chải).",
+   "tip": "Vị trí gần đúng: hỏi HDV, tour có dừng check-in trước bữa trưa.",
+   "photos": [
+    "canty"
+   ],
+   "approx": true
+  },
+  {
+   "id": "phongvan",
+   "name": "Phong Vân Quán (Yên Minh)",
+   "cat": "food",
+   "day": 1,
+   "lat": 23.1177,
+   "lng": 105.1443,
+   "desc": "Quán lớn nhất thị trấn Yên Minh, hai tầng, cơm món nhiều thịt nhiều rau. Tour ăn trưa ở Yên Minh khoảng 12h15.",
+   "tip": "233 Tổ 5, TT Yên Minh.",
+   "photos": [
+    "yenminh"
+   ],
+   "approx": false
+  },
+  {
+   "id": "thamma",
+   "name": "Dốc Thẩm Mã",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.1689,
+   "lng": 105.1941,
+   "desc": "Con dốc chữ chi nổi tiếng, trên đỉnh có trẻ em mang giỏ hoa chụp ảnh cùng khách.",
+   "tip": "Muốn chụp với các em thì hỏi trước, gửi chút tiền.",
+   "photos": [
+    "thamma"
+   ],
+   "approx": false
+  },
+  {
+   "id": "cafe-tgm",
+   "name": "Cà phê Tam Giác Mạch (Thẩm Mã)",
+   "cat": "cafe",
+   "day": 1,
+   "lat": 23.1694,
+   "lng": 105.1944,
+   "desc": "Quán ngay đỉnh dốc Thẩm Mã, ngồi nhìn xuống con dốc uốn lượn.",
+   "tip": "Dừng uống nước, nghỉ chân sau đoạn đèo.",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "phocao",
+   "name": "Phố Cáo",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.2008,
+   "lng": 105.1759,
+   "desc": "Thung lũng đá với bản làng người Mông, chợ phiên họp theo chu kỳ.",
+   "tip": "Trùng ngày chợ phiên thì ghé xem.",
+   "photos": [
+    "phocao"
+   ],
+   "approx": false
+  },
+  {
+   "id": "chinkhoanh",
+   "name": "Dốc Chín Khoanh",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.2099,
+   "lng": 105.1952,
+   "desc": "Con dốc 9 khúc cua uốn quanh núi, điểm ngắm có lan can.",
+   "tip": "Chụp từ trên đỉnh dốc nhìn xuống.",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "pao",
+   "name": "Nhà của Pao (Lũng Cẩm)",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.2271,
+   "lng": 105.2024,
+   "desc": "Bối cảnh phim \"Chuyện của Pao\", nhà trình tường người Mông cổ giữa thung lũng Lũng Cẩm.",
+   "tip": "Có thu vé nhỏ (tour bao vé).",
+   "photos": [
+    "pao"
+   ],
+   "approx": false
+  },
+  {
+   "id": "sungla",
+   "name": "Thung lũng Sủng Là",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.2326,
+   "lng": 105.2163,
+   "desc": "Thung lũng hoa: tam giác mạch, cải vàng vào thu – đông.",
+   "tip": "Mùa tam giác mạch tháng 10–12.",
+   "photos": [
+    "sungla"
+   ],
+   "approx": false
+  },
+  {
+   "id": "vuong",
+   "name": "Dinh thự họ Vương",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.2562,
+   "lng": 105.2621,
+   "desc": "Dinh \"vua Mèo\" Vương Chính Đức xây cuối thế kỷ 19, di tích quốc gia đặc biệt, kiến trúc Mông – Hán – Pháp.",
+   "tip": "Tham quan khoảng 45–60 phút.",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "lungcu",
+   "name": "Cột cờ Lũng Cú",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.3635,
+   "lng": 105.3163,
+   "desc": "Cột cờ nơi địa đầu Tổ quốc trên đỉnh núi Rồng, leo khoảng 400 bậc. Tour đến lúc 16h30.",
+   "tip": "Mang CCCD. Gió lớn, mặc ấm.",
+   "photos": [
+    "lungcu",
+    "lungcu2"
+   ],
+   "approx": false
+  },
+  {
+   "id": "lolo",
+   "name": "Làng Lô Lô Chải",
+   "cat": "sight",
+   "day": 1,
+   "lat": 23.3642,
+   "lng": 105.3101,
+   "desc": "Làng cổ của người Lô Lô dưới chân cột cờ, nhà trình tường, được UN Tourism chọn là Làng du lịch tốt nhất thế giới.",
+   "tip": "Sáng sớm và cuối chiều là lúc đẹp nhất.",
+   "photos": [
+    "lolo"
+   ],
+   "approx": false
+  },
+  {
+   "id": "cucbac",
+   "name": "Cafe Cực Bắc",
+   "cat": "cafe",
+   "day": 1,
+   "lat": 23.3644,
+   "lng": 105.3095,
+   "desc": "Quán nhà trình tường trong bản Lô Lô Chải, ngồi ngắm cột cờ Lũng Cú. Có cho thuê trang phục Lô Lô chụp ảnh.",
+   "tip": "Chỉ 4–5 bàn ngoài sân, đến sớm.",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "phoco",
+   "name": "Phố cổ Đồng Văn",
+   "cat": "sight",
+   "day": 2,
+   "lat": 23.2797,
+   "lng": 105.3608,
+   "desc": "Dãy nhà cổ trình tường, mái ngói âm dương dựa lưng núi. Buổi tối lên đèn, nhiều quán xá.",
+   "tip": "Đi bộ lúc 7h sáng hoặc sau 19h30.",
+   "photos": [
+    "dongvan",
+    "dongvan2"
+   ],
+   "approx": false
+  },
+  {
+   "id": "cho",
+   "name": "Chợ phiên Đồng Văn",
+   "cat": "sight",
+   "day": 2,
+   "lat": 23.2769,
+   "lng": 105.361,
+   "desc": "Chợ phiên vùng cao họp sáng Chủ nhật: người Mông, Lô Lô, Dao xuống chợ.",
+   "tip": "Chỉ có sáng Chủ nhật, đến trước 9h.",
+   "photos": [
+    "cho"
+   ],
+   "approx": false
+  },
+  {
+   "id": "phocoffee",
+   "name": "Cà phê Phố Cổ",
+   "cat": "cafe",
+   "day": 2,
+   "lat": 23.2794,
+   "lng": 105.3613,
+   "desc": "Quán trong ngôi nhà cổ hơn 100 tuổi ở góc chợ, được coi là đẹp nhất Đồng Văn. Tour có \"ly cafe ấm\" ở phố cổ buổi sáng.",
+   "tip": "Ngồi tầng trên nhìn ra quảng trường chợ.",
+   "photos": [
+    "phocoffee",
+    "phocoffee2"
+   ],
+   "approx": false
+  },
+  {
+   "id": "thienhuong",
+   "name": "Làng cổ Thiên Hương",
+   "cat": "sight",
+   "day": 2,
+   "lat": 23.3084,
+   "lng": 105.3624,
+   "desc": "Làng cổ nhà trình tường gần Đồng Văn, tour ghé kèm Đèo Gió lúc 9h30.",
+   "tip": "Đường làng hẹp, đi chậm.",
+   "photos": [],
+   "approx": true
+  },
+  {
+   "id": "bothaoduoc",
+   "name": "Bò Thảo Dược (Đồng Văn)",
+   "cat": "food",
+   "day": 2,
+   "lat": 23.2788,
+   "lng": 105.3615,
+   "desc": "Bò nướng đá, các món bò ướp thảo dược ở khu chợ cổ. Tour ăn trưa và tối ở nhà hàng Phùng Thanh (chưa tìm được trên mạng, hỏi HDV).",
+   "tip": "Gợi ý cho bữa tự túc.",
+   "photos": [
+    "pho"
+   ],
+   "approx": false
+  },
+  {
+   "id": "vegan",
+   "name": "Good Vibes – the 27 club (chay)",
+   "cat": "food",
+   "day": 2,
+   "lat": 23.2773,
+   "lng": 105.3603,
+   "desc": "Quán chay ở Đồng Văn, khi muốn đổi bữa nhẹ bụng.",
+   "tip": "",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "mapileng",
+   "name": "Đèo Mã Pì Lèng",
+   "cat": "sight",
+   "day": 2,
+   "lat": 23.242,
+   "lng": 105.3979,
+   "desc": "Một trong \"tứ đại đỉnh đèo\" Việt Nam, nhìn xuống hẻm Tu Sản và dòng Nho Quế xanh ngọc.",
+   "tip": "Buổi chiều nắng xiên, ảnh đẹp nhất.",
+   "photos": [
+    "mapileng",
+    "mapileng2"
+   ],
+   "approx": false
+  },
+  {
+   "id": "hanhphuc",
+   "name": "Con đường Hạnh Phúc – điểm ngắm",
+   "cat": "sight",
+   "day": 2,
+   "lat": 23.2406,
+   "lng": 105.4121,
+   "desc": "Điểm ngắm trên con đường do hàng vạn thanh niên xung phong mở bằng tay những năm 1959–1965.",
+   "tip": "",
+   "photos": [
+    "road"
+   ],
+   "approx": false
+  },
+  {
+   "id": "dvbar",
+   "name": "Dong Van Bar Coffee & Snacks",
+   "cat": "cafe",
+   "day": 2,
+   "lat": 23.2304,
+   "lng": 105.4141,
+   "desc": "Quán nhỏ trên đèo, view nhìn thẳng xuống sông Nho Quế.",
+   "tip": "Dừng nghỉ trước khi xuống bến thuyền.",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "nhoque",
+   "name": "Sông Nho Quế – Hẻm Tu Sản",
+   "cat": "sight",
+   "day": 2,
+   "lat": 23.2309,
+   "lng": 105.4266,
+   "desc": "Du thuyền trên dòng nước xanh ngọc giữa hẻm vực sâu 700–800 m.",
+   "tip": "Đường xuống bến khá dốc, mang giày bám.",
+   "photos": [
+    "nhoque"
+   ],
+   "approx": false
+  },
+  {
+   "id": "tusan-food",
+   "name": "Nhà ăn Bến thuyền Tu Sản",
+   "cat": "food",
+   "day": 2,
+   "lat": 23.2309,
+   "lng": 105.4266,
+   "desc": "Quán ăn ngay khu bến thuyền, tiện nghỉ chân sau khi đi thuyền.",
+   "tip": "",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "banhcuon",
+   "name": "Bánh cuốn Bà Hà (sáng ngày 3)",
+   "cat": "food",
+   "day": 3,
+   "lat": 23.279,
+   "lng": 105.3612,
+   "desc": "Bánh cuốn nước xương kiểu Đồng Văn, 31 Phố Cổ. Ăn kèm xôi ngũ sắc, thắng dền.",
+   "tip": "Ăn sáng 7h30 trước khi rời Đồng Văn.",
+   "photos": [
+    "pho"
+   ],
+   "approx": true
+  },
+  {
+   "id": "meovac",
+   "name": "Thị trấn Mèo Vạc",
+   "cat": "sight",
+   "day": 3,
+   "lat": 23.1644,
+   "lng": 105.4088,
+   "desc": "Thị trấn phía Đông, chợ trung tâm và chợ đêm. Tour ghé làng văn hoá H'Mông.",
+   "tip": "Chợ phiên Mèo Vạc họp sáng Chủ nhật.",
+   "photos": [
+    "meovac",
+    "meovaccho"
+   ],
+   "approx": false
+  },
+  {
+   "id": "mais",
+   "name": "Mai's House Restaurant (Mèo Vạc)",
+   "cat": "food",
+   "day": 3,
+   "lat": 23.1617,
+   "lng": 105.4124,
+   "desc": "Nhà hàng ở thị trấn Mèo Vạc, tiện ghé uống nước, ăn nhẹ.",
+   "tip": "",
+   "photos": [],
+   "approx": false
+  },
+  {
+   "id": "chum",
+   "name": "Dốc chữ M (Mậu Duệ)",
+   "cat": "sight",
+   "day": 3,
+   "lat": 23.07,
+   "lng": 105.235,
+   "desc": "Cung đường uốn hình chữ M nhìn từ trên cao ở Mậu Duệ, điểm check-in ngày 3.",
+   "tip": "Vị trí gần đúng: HDV sẽ dừng đúng điểm ngắm.",
+   "photos": [],
+   "approx": true
+  },
+  {
+   "id": "quanba-lunch",
+   "name": "Ăn trưa Quản Bạ (Tam Sơn)",
+   "cat": "food",
+   "day": 3,
+   "lat": 23.0651,
+   "lng": 104.9923,
+   "desc": "Tour ăn trưa 12h ở Quản Bạ với món đặc trưng vùng (thắng cố, cháo ấu tẩu, rau rừng).",
+   "tip": "",
+   "photos": [
+    "quanba"
+   ],
+   "approx": true
+  },
+  {
+   "id": "nuicam",
+   "name": "Cafe Núi Cấm",
+   "cat": "cafe",
+   "day": 3,
+   "lat": 22.824,
+   "lng": 104.9782,
+   "desc": "Quán trên núi Cấm nhìn toàn cảnh TP Hà Giang, mở 7h–23h30. Hợp để ngồi trước giờ xe về Hà Nội lúc 16h.",
+   "tip": "Cách trung tâm 10–15 phút, cuối tuần đông.",
+   "photos": [
+    "km0"
+   ],
+   "approx": true
+  }
+ ],
+ "routes": {
+  "1": [
+   [
+    22.8273,
+    104.9842
+   ],
+   [
+    22.9882,
+    104.9359
+   ],
+   [
+    23.0493,
+    104.993
+   ],
+   [
+    23.07,
+    104.999
+   ],
+   [
+    23.12,
+    105.03
+   ],
+   [
+    23.1177,
+    105.1443
+   ],
+   [
+    23.1689,
+    105.1941
+   ],
+   [
+    23.2008,
+    105.1759
+   ],
+   [
+    23.2099,
+    105.1952
+   ],
+   [
+    23.2271,
+    105.2024
+   ],
+   [
+    23.2562,
+    105.2621
+   ],
+   [
+    23.2797,
+    105.3608
+   ],
+   [
+    23.33,
+    105.34
+   ],
+   [
+    23.3635,
+    105.3163
+   ]
+  ],
+  "2": [
+   [
+    23.3642,
+    105.3101
+   ],
+   [
+    23.33,
+    105.34
+   ],
+   [
+    23.3084,
+    105.3624
+   ],
+   [
+    23.2797,
+    105.3608
+   ],
+   [
+    23.242,
+    105.3979
+   ],
+   [
+    23.2406,
+    105.4121
+   ],
+   [
+    23.2309,
+    105.4266
+   ],
+   [
+    23.242,
+    105.3979
+   ],
+   [
+    23.2797,
+    105.3608
+   ]
+  ],
+  "3": [
+   [
+    23.2797,
+    105.3608
+   ],
+   [
+    23.242,
+    105.3979
+   ],
+   [
+    23.1644,
+    105.4088
+   ],
+   [
+    23.07,
+    105.235
+   ],
+   [
+    23.1177,
+    105.1443
+   ],
+   [
+    23.0651,
+    104.9923
+   ],
+   [
+    22.9882,
+    104.9359
+   ],
+   [
+    22.8273,
+    104.9842
+   ]
+  ]
+ },
+ "schedule": {
+  "0": [
+   {
+    "time": "20:00",
+    "text": "Tập trung văn phòng Epic (5 Ấu Triệu, Hoàn Kiếm), họp trước tour",
+    "place": null
+   },
+   {
+    "time": "20:30",
+    "text": "Lên xe cabin giường nằm đi Hà Giang",
+    "place": null
+   },
+   {
+    "time": "03:00",
+    "text": "Đến TP Hà Giang, nhận giường dorm nghỉ đến 7h",
+    "place": "hostel"
+   }
+  ],
+  "1": [
+   {
+    "time": "07:30",
+    "text": "Gặp HDV, nhận xe, xuất phát từ hostel",
+    "place": "hostel"
+   },
+   {
+    "time": "08:30",
+    "text": "Ăn sáng: bún vịt / phở bò tráng tay / phở chua",
+    "place": "phochua"
+   },
+   {
+    "time": "09:00",
+    "text": "Qua dốc Bắc Sum",
+    "place": "bacsum"
+   },
+   {
+    "time": "09:45",
+    "text": "Cổng trời Quản Bạ, ngắm núi đôi Cô Tiên",
+    "place": "congtroi"
+   },
+   {
+    "time": "10:15",
+    "text": "Núi đôi Cô Tiên",
+    "place": "nuidoi"
+   },
+   {
+    "time": "11:15",
+    "text": "Check-in cây cô đơn dốc Cán Tỷ",
+    "place": "canty"
+   },
+   {
+    "time": "12:15",
+    "text": "Ăn trưa ở thị trấn Yên Minh",
+    "place": "phongvan"
+   },
+   {
+    "time": "13:15",
+    "text": "Dốc Thẩm Mã",
+    "place": "thamma"
+   },
+   {
+    "time": "13:45",
+    "text": "Phố Cáo",
+    "place": "phocao"
+   },
+   {
+    "time": "14:00",
+    "text": "Dốc Chín Khoanh",
+    "place": "chinkhoanh"
+   },
+   {
+    "time": "14:30",
+    "text": "Nhà của Pao",
+    "place": "pao"
+   },
+   {
+    "time": "15:30",
+    "text": "Dinh thự họ Vương",
+    "place": "vuong"
+   },
+   {
+    "time": "16:30",
+    "text": "Cột cờ Lũng Cú",
+    "place": "lungcu"
+   },
+   {
+    "time": "18:00",
+    "text": "Về làng Lô Lô Chải, nhận phòng",
+    "place": "lolo-homestay"
+   },
+   {
+    "time": "19:00",
+    "text": "Ăn tối: lẩu gà đen",
+    "place": "lolo-homestay"
+   }
+  ],
+  "2": [
+   {
+    "time": "07:30",
+    "text": "Dạo làng Lô Lô Chải, ăn sáng ở homestay",
+    "place": "lolo"
+   },
+   {
+    "time": "08:30",
+    "text": "Đi Đồng Văn, chợ phiên (nếu Chủ nhật)",
+    "place": "cho"
+   },
+   {
+    "time": "09:00",
+    "text": "Cà phê sáng ở phố cổ",
+    "place": "phocoffee"
+   },
+   {
+    "time": "09:30",
+    "text": "Đèo Gió và làng cổ Thiên Hương",
+    "place": "thienhuong"
+   },
+   {
+    "time": "12:00",
+    "text": "Ăn trưa nhà hàng Phùng Thanh (hỏi HDV)",
+    "place": null
+   },
+   {
+    "time": "14:00",
+    "text": "Đèo Mã Pì Lèng",
+    "place": "mapileng"
+   },
+   {
+    "time": "15:00",
+    "text": "Du thuyền sông Nho Quế, hẻm Tu Sản",
+    "place": "nhoque"
+   },
+   {
+    "time": "17:30",
+    "text": "Về Đồng Văn, nhận phòng",
+    "place": "epic-dongvan"
+   },
+   {
+    "time": "19:30",
+    "text": "Ăn tối, dạo phố cổ Đồng Văn về đêm",
+    "place": "phoco"
+   }
+  ],
+  "3": [
+   {
+    "time": "07:30",
+    "text": "Ăn sáng phố cổ: bánh cuốn, xôi ngũ sắc, thắng dền",
+    "place": "banhcuon"
+   },
+   {
+    "time": "09:30",
+    "text": "Qua thị trấn Mèo Vạc, làng văn hoá H'Mông",
+    "place": "meovac"
+   },
+   {
+    "time": "10:30",
+    "text": "Dốc chữ M ở Mậu Duệ",
+    "place": "chum"
+   },
+   {
+    "time": "12:00",
+    "text": "Ăn trưa ở Quản Bạ",
+    "place": "quanba-lunch"
+   },
+   {
+    "time": "14:00",
+    "text": "Về TP Hà Giang, check-in Km0 kết thúc hành trình",
+    "place": "km0"
+   },
+   {
+    "time": "15:00",
+    "text": "Cà phê ngắm thành phố (nếu còn thời gian)",
+    "place": "nuicam"
+   },
+   {
+    "time": "16:00",
+    "text": "Xe limousine về Hà Nội",
+    "place": null
+   }
+  ]
+ }
+}

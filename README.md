@@ -20,3 +20,13 @@ App web (PWA) cài được lên điện thoại, cho chuyến tour xe máy Hà 
 - Địa điểm sửa trong `data.js`. Tọa độ lấy từ OpenStreetMap; điểm đánh dấu viền đứt là vị trí gần đúng.
 - Bản đồ © OpenStreetMap contributors. Thư viện bản đồ [Leaflet](https://leafletjs.com) (giấy phép BSD-2, xem `vendor/LEAFLET-LICENSE`).
 - Thông tin quán ăn, cà phê tổng hợp từ Foody, Mia.vn, Vietnam Coracle, báo Tiền Phong; có thể đã thay đổi.
+
+## App Android (Flutter) – thư mục `app/`
+
+Bản app native, bản đồ vector nhãn tiếng Việt (OpenFreeMap), tải offline cả vùng.
+
+- Tải bản mới nhất: https://github.com/dgvtanh/hagiang-map/releases/latest/download/DuLich.apk
+- Mỗi lần đẩy code trong `app/` lên `main`, GitHub Actions tự build APK và đăng lên Releases.
+- Dữ liệu chuyến đi: `app/assets/trips/*.json` (mỗi chuyến/tỉnh một file, khai báo trong `index.json`).
+- Kiểu bản đồ: `map/style-vi.json` (phục vụ qua GitHub Pages, sửa không cần build lại app).
+- Khoá `app/android/app/sideload.jks` chỉ dùng cho bản tự cài; lên CH Play thì dùng khoá riêng giữ kín.
