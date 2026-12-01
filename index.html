@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3b2e">
+<title>Hà Giang 3N2Đ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+:root{--bg:#f4f5ef;--card:#fff;--ink:#14201a;--mute:#5b6b62;--line:#dfe4da;--green:#0f3b2e;--lime:#c8e6a0;--red:#d23a2c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#18211d;--ink:#e9efe9;--mute:#9fb0a6;--line:#2a3630}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;display:flex;align-items:center;gap:8px}
+header h1{font-size:18px;margin:0;flex:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.18);white-space:nowrap}
+.chip.off{background:var(--red)}
+button{font:inherit;border:0;border-radius:10px;padding:8px 11px;cursor:pointer;min-height:40px}
+.hbtn{background:var(--lime);color:var(--green);font-weight:600}
+.hbtn.ghost{background:rgba(255,255,255,.18);color:#fff}
+#map{flex:1 1 52%;min-height:180px;background:#cfd8cc}
+#panel{flex:1 1 48%;max-height:52%;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tabs,.filters{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;flex:none;scrollbar-width:none}
+.tabs button,.filters button{background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap;min-height:34px;padding:5px 12px;font-size:14px}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.filters button.on{color:#fff}
+#info{padding:6px 12px 2px;color:var(--mute);font-size:13px;flex:none}
+#list{overflow-y:auto;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));flex:1}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.item b{display:block;font-size:15px;line-height:1.25}
+.item small{color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:600;color:#fff;border-radius:6px;padding:0 6px;margin-right:4px}
+.dist{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+.pin{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin.stay{width:30px;height:30px;border-width:3px}
+.pin.approx{border-style:dashed}
+.me{width:18px;height:18px;border-radius:50%;background:#1f7bff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(31,123,255,.25)}
+[hidden]{display:none!important}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:2000}
+.box{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88%;overflow-y:auto;border-radius:16px 16px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#222;border-radius:16px 16px 0 0}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.gal img{width:100%;height:240px;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));padding:14px 10px 5px}
+.gal .none{height:120px;display:grid;place-items:center;color:#bbb;width:100%}
+.body{padding:14px 16px 0}
+.body h2{margin:0 0 4px;font-size:20px;line-height:1.2}
+.body p{margin:8px 0}
+.meta{color:var(--mute);font-size:13px}
+.tip{background:color-mix(in srgb,var(--lime) 35%,var(--card));border-radius:10px;padding:8px 10px}
+.warn{color:#b0541a;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row a,.row button{flex:1;text-align:center;background:var(--green);color:#fff;text-decoration:none;border-radius:10px;padding:11px;font-weight:600}
+.row .sec{background:var(--line);color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:#2f7d5b}
+.credits{font-size:12px;color:var(--mute)}
+.credits a{color:inherit}
+@media(min-width:900px){body{flex-direction:row;flex-wrap:wrap}header{width:100%}#map{flex:1 1 auto;height:calc(100% - 56px)}#panel{flex:0 0 400px;max-height:none;height:calc(100% - 56px);border-top:0;border-left:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hà Giang 3N2Đ</h1>
+  <span id="net" class="chip">Online</span>
+  <button id="locate" class="hbtn" aria-label="Vị trí của tôi">📍</button>
+  <button id="dl" class="hbtn ghost">⬇ Offline</button>
+</header>
+<div id="map"></div>
+<section id="panel">
+  <div class="tabs" id="tabs"></div>
+  <div class="filters" id="filters"></div>
+  <div id="info">Đang tìm vị trí…</div>
+  <div id="list"></div>
+</section>
+<div id="sheet" hidden><div class="box" id="box"></div></div>
+<script src="vendor/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const {days,cats}=TRIP;
+const P=PLACES.map(([id,name,cat,day,lat,lng,desc,tip,imgs,approx])=>({id,name,cat,day,lat,lng,desc,tip,imgs:imgs||[],approx:!!approx}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgUrl=(k,w=640)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(PHOTOS[k].f)+'?width='+w;
+const pageUrl=k=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(PHOTOS[k].f.replace(/ /g,'_'));
+let me=null,day='all',cat='all';
+try{day=localStorage.getItem('hg-day')||'all'}catch{}
+
+// ---- Bản đồ ----
+const map=L.map('map',{zoomControl:false}).setView([23.1,105.18],9);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
+const dayColor={1:'#d23a2c',2:'#1f6fd2',3:'#8a3fb0'};
+const routes={};
+for(const d in ROUTE)routes[d]=L.polyline(ROUTE[d],{color:dayColor[d],weight:4,opacity:.75,dashArray:'8 6'}).addTo(map).bindTooltip(days[d]);
+const markers={};
+for(const p of P){
+  const icon=L.divIcon({className:'',html:`<div class="pin ${p.cat==='stay'?'stay':''} ${p.approx?'approx':''}" style="background:${cats[p.cat].color}"></div>`,iconSize:p.cat==='stay'?[30,30]:[24,24],iconAnchor:p.cat==='stay'?[15,30]:[12,24]});
+  markers[p.id]=L.marker([p.lat,p.lng],{icon,title:p.name,zIndexOffset:p.cat==='stay'?500:0}).on('click',()=>open(p.id));
+}
+
+// ---- Tiện ích ----
+function dist(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function dir(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return['Bắc','Đông Bắc','Đông','Đông Nam','Nam','Tây Nam','Tây','Tây Bắc'][Math.round(((Math.atan2(y,x)/r+360)%360)/45)%8]}
+const fmt=k=>k<1?Math.round(k*1000)+' m':k<10?k.toFixed(1)+' km':Math.round(k)+' km';
+const visible=p=>(day==='all'||String(p.day)===day||(day==='1'&&p.day===0))&&(cat==='all'||p.cat===cat);
+
+// ---- Bộ lọc ----
+function renderTabs(){
+  const t=[['all','Cả chuyến'],['1','Ngày 1'],['2','Ngày 2'],['3','Ngày 3']];
+  $('tabs').innerHTML=t.map(([k,v])=>`<button data-k="${k}" class="${k===day?'on':''}">${v}</button>`).join('');
+  const f=[['all','Tất cả','#0f3b2e'],...Object.entries(cats).map(([k,v])=>[k,v.name,v.color])];
+  $('filters').innerHTML=f.map(([k,v,c])=>`<button data-k="${k}" class="${k===cat?'on':''}" style="${k===cat?'background:'+c+';border-color:'+c:''}">${v}</button>`).join('');
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.k;try{localStorage.setItem('hg-day',day)}catch{};render(true)};
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;render(false)};
+
+function render(fit){
+  renderTabs();
+  const rows=P.filter(visible).map(p=>({p,k:me?dist(me[0],me[1],p.lat,p.lng):null}));
+  if(me)rows.sort((a,b)=>a.k-b.k);
+  for(const p of P){const m=markers[p.id];visible(p)?m.addTo(map):m.remove()}
+  for(const d in routes)routes[d].setStyle({opacity:day==='all'||day===d?.75:.12});
+  $('list').innerHTML=rows.map(({p,k})=>{
+    const th=p.imgs[0]&&PHOTOS[p.imgs[0]]?`<img class="thumb" loading="lazy" alt="" src="${imgUrl(p.imgs[0],160)}" onerror="this.removeAttribute('src');this.style.background='${cats[p.cat].color}'">`:`<span class="thumb" style="background:${cats[p.cat].color}">${esc(cats[p.cat].name.slice(0,2))}</span>`;
+    return `<div class="item" data-id="${p.id}">${th}<span><b>${esc(p.name)}</b><small><span class="tag" style="background:${cats[p.cat].color}">${cats[p.cat].name}</span>${p.day?'Ngày '+p.day+' · ':''}${esc(p.desc)}</small></span><span class="dist">${k==null?'':fmt(k)}</span></div>`}).join('')||'<p class="meta">Không có địa điểm nào.</p>';
+  if(me&&rows.length){const near=rows.filter(r=>r.k<10).length;$('info').textContent=rows[0].k>80?`Bạn đang cách khu vực khá xa (gần nhất ${fmt(rows[0].k)}). Sắp xếp gần → xa.`:`${near} địa điểm trong bán kính 10 km · sắp xếp gần → xa`}
+  if(fit){const pts=rows.map(r=>[r.p.lat,r.p.lng]);if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:13})}
+}
+$('list').onclick=e=>{const it=e.target.closest('.item');if(it)open(it.dataset.id)};
+
+// ---- Chi tiết ----
+function open(id){
+  const p=P.find(x=>x.id===id);
+  map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),13),{duration:.6});
+  const imgs=p.imgs.filter(k=>PHOTOS[k]);
+  const gal=imgs.length?imgs.map(k=>`<figure><img src="${imgUrl(k)}" alt="${esc(p.name)}" onerror="this.parentNode.innerHTML='<div class=none>Ảnh chưa được tải offline</div>'"><figcaption>${imgs.length>1?'⇆ vuốt xem thêm · ':''}Ảnh: ${esc(PHOTOS[k].a)} · ${esc(PHOTOS[k].l)} · Wikimedia Commons</figcaption></figure>`).join(''):`<div class="none">Chưa có ảnh</div>`;
+  const here=me?`<p><b>${fmt(dist(me[0],me[1],p.lat,p.lng))}</b> đường chim bay · hướng ${dir(me[0],me[1],p.lat,p.lng)} từ chỗ bạn</p>`:'';
+  const q=encodeURIComponent(p.name.replace(/\(.*?\)/g,'')+' Hà Giang');
+  const nav=p.approx?`https://www.google.com/maps/search/?api=1&query=${q}`:`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+  $('box').innerHTML=`<div class="gal">${gal}</div><div class="body">
+    <p class="meta"><span class="tag" style="background:${cats[p.cat].color}">${cats[p.cat].name}</span>${esc(days[p.day]||'')}</p>
+    <h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p>${p.tip?`<p class="tip">💡 ${esc(p.tip)}</p>`:''}
+    ${p.approx?'<p class="warn">⚠ Vị trí gần đúng, nút chỉ đường sẽ tìm theo tên.</p>':''}${here}
+    <div class="row"><a href="${nav}" target="_blank" rel="noopener">Chỉ đường</a><button class="sec" id="close">Đóng</button></div>
+    ${navigator.onLine?'':'<p class="meta">Đang offline: dùng khoảng cách + hướng ở trên để định hướng.</p>'}</div>`;
+  $('sheet').hidden=false;$('close').onclick=close;
+}
+function close(){$('sheet').hidden=true}
+$('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
+
+// ---- GPS (chạy cả khi không có mạng) ----
+let meM=null,first=true;
+function gps(){
+  if(!navigator.geolocation){$('info').textContent='Máy không hỗ trợ GPS.';return}
+  navigator.geolocation.watchPosition(pos=>{
+    me=[pos.coords.latitude,pos.coords.longitude];
+    if(!meM)meM=L.marker(me,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),zIndexOffset:1000}).addTo(map).bindTooltip('Bạn ở đây');
+    else meM.setLatLng(me);
+    if(first){first=false;if(dist(me[0],me[1],23.1,105.15)<80)map.setView(me,12)}
+    render(false);
+  },err=>{$('info').textContent=err.code===1?'Chưa cho phép GPS. Vào cài đặt trình duyệt → Quyền vị trí.':'Chưa bắt được GPS, thử ra chỗ thoáng.'},{enableHighAccuracy:true,maximumAge:20000,timeout:30000});
+}
+$('locate').onclick=()=>{if(me)map.flyTo(me,14);else gps()};
+
+// ---- Mạng ----
+function net(){const on=navigator.onLine;$('net').textContent=on?'Online':'Offline';$('net').className='chip'+(on?'':' off')}
+addEventListener('online',net);addEventListener('offline',net);net();
+
+// ---- Tải offline: ảnh bản đồ + ảnh địa điểm ----
+const BB={n:23.40,s:22.78,w:104.90,e:105.48};
+function tiles(z){const x=l=>Math.floor((l+180)/360*2**z),y=a=>{const r=a*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)};const o=[];for(let i=x(BB.w);i<=x(BB.e);i++)for(let j=y(BB.n);j<=y(BB.s);j++)o.push(`https://tile.openstreetmap.org/${z}/${i}/${j}.png`);return o}
+function routeTiles(z){const s=new Set();for(const d in ROUTE)for(const [a,b] of ROUTE[d]){const n=2**z,x=Math.floor((b+180)/360*n),r=a*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)s.add(`https://tile.openstreetmap.org/${z}/${x+i}/${y+j}.png`)}for(const p of P){const n=2**z,x=Math.floor((p.lng+180)/360*n),r=p.lat*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)s.add(`https://tile.openstreetmap.org/${z}/${x+i}/${y+j}.png`)}return[...s]}
+$('dl').onclick=()=>{
+  $('box').innerHTML=`<div class="body" style="padding-top:18px"><h2>Tải về để dùng khi mất sóng</h2>
+  <p>Tải bản đồ khu vực tuyến đi (zoom 8–14 dọc đường) và ${Object.keys(PHOTOS).length} ảnh địa điểm, khoảng 10 MB. Nên tải lúc có wifi ở Hà Nội hoặc khách sạn.</p>
+  <p class="meta">Danh sách địa điểm, GPS, khoảng cách luôn dùng được khi offline.</p>
+  <div class="bar"><i id="prog"></i></div><p id="dlmsg" class="meta">Sẵn sàng.</p>
+  <div class="row"><button id="go">Bắt đầu tải</button><button class="sec" id="close">Đóng</button></div>
+  <details style="margin-top:14px"><summary class="meta">Nguồn ảnh & dữ liệu</summary><div class="credits">
+  <p>Bản đồ © OpenStreetMap contributors. Thư viện bản đồ Leaflet.</p>
+  ${Object.keys(PHOTOS).map(k=>`<div>• <a href="${pageUrl(k)}" target="_blank" rel="noopener">${esc(PHOTOS[k].f)}</a> – ${esc(PHOTOS[k].a)} (${esc(PHOTOS[k].l)})</div>`).join('')}
+  </div></details></div>`;
+  $('sheet').hidden=false;$('close').onclick=close;$('go').onclick=download;
+};
+async function download(){
+  const msg=$('dlmsg');
+  if(!('caches' in window)){msg.textContent='Trình duyệt không hỗ trợ lưu offline. Hãy mở bằng Chrome qua link https.';return}
+  if(!navigator.onLine){msg.textContent='Cần có mạng để tải.';return}
+  const T=[...[8,9,10,11].flatMap(tiles),...[12,13,14].flatMap(routeTiles)];
+  const I=Object.keys(PHOTOS).flatMap(k=>[imgUrl(k),imgUrl(k,160)]);
+  const tc=await caches.open('hg-tiles-v1'),ic=await caches.open('hg-img-v1');let done=0,fail=0;const all=T.length+I.length;
+  $('go').disabled=true;
+  const step=async(c,u,opt)=>{try{if(!(await c.match(u))){const r=await fetch(u,opt);if(r.ok||r.type==='opaque')await c.put(u,r);else fail++;await new Promise(s=>setTimeout(s,40))}}catch{fail++}done++;$('prog').style.width=(done/all*100)+'%';msg.textContent=`Đã tải ${done}/${all}…`};
+  for(const u of I)await step(ic,u,{mode:'no-cors'});
+  for(const u of T)await step(tc,u);
+  msg.textContent=fail?`Xong, ${fail} mục lỗi. Bấm tải lại để thử tiếp.`:'Xong! Bản đồ và ảnh đã lưu trong máy.';
+  $('go').disabled=false;
+}
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render(true);gps();
+}
+</script>
+</body>
+</html>
