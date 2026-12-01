@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3b2e">
+<title>Bản đồ Hà Giang</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>/*LEAFLET_CSS*/</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f2,#0f1512);--card:light-dark(#fff,#18211d);--ink:light-dark(#14201a,#e9efe9);--mute:light-dark(#5b6b62,#9fb0a6);--line:light-dark(#dfe5dc,#2a3630);--green:#0f3b2e;--leaf:#2f7d5b;--red:#e8483b;--lime:#c8e6a0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1;letter-spacing:-.01em}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.15);white-space:nowrap}
+.chip.off{background:var(--red)}
+button{font:inherit;border:0;border-radius:10px;padding:9px 12px;cursor:pointer;min-height:40px}
+.hbtn{background:var(--lime);color:var(--green);font-weight:600}
+.hbtn.ghost{background:rgba(255,255,255,.15);color:#fff;font-weight:500}
+#map{flex:1 1 55%;min-height:200px;background:#cfd8cc}
+#panel{flex:1 1 45%;max-height:50%;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--bg)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 6px;flex:none}
+.filters button{background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap;min-height:34px;padding:6px 12px;font-size:14px}
+.filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+#info{padding:2px 16px 6px;color:var(--mute);font-size:13px;flex:none}
+#list{overflow-y:auto;padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));flex:1}
+.item{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item b{display:block;font-size:15px}
+.item small{color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dist{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.me{width:18px;height:18px;border-radius:50%;background:#1f7bff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(31,123,255,.25)}
+.leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.45}
+.pop h3{margin:0 0 4px;font-size:16px}
+.pop p{margin:4px 0}
+.pop .tip{color:#2f6b4f}
+.pop a{display:inline-block;margin-top:6px;background:var(--green);color:#fff!important;padding:6px 10px;border-radius:8px;text-decoration:none}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:2000}
+#sheet .box{background:var(--card);color:var(--ink);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+#sheet h2{margin:0 0 6px;font-size:18px}
+#sheet p{margin:6px 0;color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:var(--leaf)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1;background:var(--green);color:#fff}
+.row button.sec{background:var(--line);color:var(--ink)}
+@media(min-width:900px){body{flex-direction:row;flex-wrap:wrap}header{width:100%}#map{flex:1 1 auto;height:calc(100% - 60px)}#panel{flex:0 0 380px;max-height:none;height:calc(100% - 60px);border-top:0;border-left:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hà Giang quanh đây</h1>
+  <span id="net" class="chip">Online</span>
+  <button id="locate" class="hbtn">📍 Vị trí</button>
+  <button id="dl" class="hbtn ghost">⬇ Offline</button>
+</header>
+<div id="map"></div>
+<section id="panel">
+  <div class="filters" id="filters"></div>
+  <div id="info">Đang tìm vị trí…</div>
+  <div id="list"></div>
+</section>
+<div id="sheet" hidden>
+  <div class="box">
+    <h2>Tải bản đồ để dùng offline</h2>
+    <p>Tải ảnh bản đồ khu vực Hà Giang (zoom 8–12, khoảng 3–6 MB) vào máy. Vùng nào bạn đã xem chi tiết khi có mạng cũng tự được lưu lại.</p>
+    <p>Danh sách địa điểm, GPS và khoảng cách luôn dùng được khi mất sóng.</p>
+    <div class="bar"><i id="prog"></i></div>
+    <p id="dlmsg">Sẵn sàng.</p>
+    <div class="row"><button id="dlgo">Bắt đầu tải</button><button id="dlclose" class="sec">Đóng</button></div>
+  </div>
+</div>
+<script>/*LEAFLET_JS*/</script>
+<script>
+{
+const CAT = {
+  view:{name:'Ngắm cảnh',color:'#2f7d5b',ic:'⛰'},
+  culture:{name:'Văn hoá',color:'#b5562a',ic:'🏯'},
+  town:{name:'Thị trấn',color:'#3a5a9b',ic:'🏘'},
+  village:{name:'Bản làng',color:'#8a5bb0',ic:'🛖'},
+  nature:{name:'Thác/sông',color:'#1c8aa6',ic:'💧'}
+};
+// Tọa độ gần đúng, đủ để định hướng. [tên, loại, lat, lng, mô tả, mẹo]
+const POI = [
+ ['Cột mốc Km0 Hà Giang','town',22.8233,104.9838,'Điểm khởi đầu của cung đường QL4C, check-in kinh điển ở trung tâm TP Hà Giang.','Thuê xe máy, đổ đầy xăng ở thành phố trước khi đi.'],
+ ['Dốc Bắc Sum','view',22.9715,104.9905,'Con dốc uốn lượn nhiều tầng đầu tiên trên QL4C, nhìn xuống thung lũng rất đẹp.','Đường dốc và cua gắt, đi số thấp.'],
+ ['Cổng trời Quản Bạ','view',23.0622,104.9958,'Đèo cao ~1.500m, có điểm dừng ngắm toàn cảnh thị trấn Tam Sơn.','Sáng sớm thường có sương mù đẹp.'],
+ ['Núi đôi Cô Tiên','view',23.0745,105.0026,'Hai ngọn núi tròn đều giữa thung lũng Tam Sơn, gắn với truyền thuyết nàng tiên.','Đẹp nhất mùa lúa chín (tháng 9–10) hoặc hoa tam giác mạch.'],
+ ['Thị trấn Tam Sơn (Quản Bạ)','town',23.0697,105.0003,'Thị trấn nhỏ, có nhà nghỉ, quán ăn, cây xăng.','Điểm nghỉ trưa ngày đầu hợp lý.'],
+ ['Làng dệt lanh Lùng Tám','village',23.0433,105.0656,'HTX dệt lanh của người Mông, xem quy trình se lanh, nhuộm chàm.','Có bán khăn, túi thổ cẩm làm quà.'],
+ ['Rừng thông Yên Minh','view',23.1065,105.1080,'Rừng thông xanh mát dọc đèo, nhiều chỗ dừng chụp ảnh.','Đường đèo đẹp nhưng nhiều xe tải, đi chậm.'],
+ ['Thị trấn Yên Minh','town',23.1208,105.1425,'Thị trấn giữa hành trình, nhiều homestay và quán ăn.','Nghỉ đêm đầu nếu đi chậm.'],
+ ['Dốc Thẩm Mã','view',23.1820,105.1895,'Con dốc chữ chi nổi tiếng, có trẻ em đứng bán hoa, chụp ảnh.','Cho trẻ em tiền mua ảnh thì nên hỏi trước.'],
+ ['Phố Cáo','village',23.2010,105.2070,'Thung lũng đá với bản làng người Mông, phiên chợ họp theo chu kỳ 6 ngày.','Nếu trùng phiên chợ, ghé xem rất vui.'],
+ ['Nhà của Pao (Lũng Cẩm)','culture',23.2120,105.2310,'Bối cảnh phim "Chuyện của Pao", nhà trình tường người Mông cổ.','Thu vé nhỏ, buổi sáng ít khách.'],
+ ['Thung lũng Sủng Là','view',23.2200,105.2420,'Thung lũng hoa tam giác mạch, cải vàng đẹp vào mùa thu – đông.','Mùa tam giác mạch: tháng 10–12.'],
+ ['Dinh thự họ Vương','culture',23.2486,105.2525,'Dinh thự "vua Mèo" Vương Chính Đức, xây cuối thế kỷ 19, di tích quốc gia đặc biệt.','Mở cửa ban ngày, mất ~1 giờ tham quan.'],
+ ['Phố cổ Đồng Văn','town',23.2786,105.3628,'Phố cổ nhà trình tường, mái ngói âm dương, buổi tối có quán cà phê, ăn uống.','Chợ phiên Đồng Văn họp sáng Chủ nhật.'],
+ ['Cột cờ Lũng Cú','culture',23.3636,105.3164,'Cột cờ ở cực Bắc Tổ quốc, leo ~400 bậc lên đỉnh núi Rồng.','Mang theo CCCD; đi sớm để tránh đông.'],
+ ['Làng văn hoá Lô Lô Chải','village',23.3625,105.3178,'Bản người Lô Lô dưới chân cột cờ Lũng Cú, nhiều homestay nhà trình tường.','Nghỉ một đêm ở đây rất đáng.'],
+ ['Đèo Mã Pì Lèng','view',23.2460,105.4085,'Một trong "tứ đại đỉnh đèo", nhìn xuống hẻm Tu Sản và sông Nho Quế.','Hoàng hôn đẹp, nhưng về Mèo Vạc trước khi tối.'],
+ ['Sông Nho Quế – Hẻm Tu Sản','nature',23.2360,105.4140,'Hẻm vực sâu ~700–800m, đi thuyền trên dòng nước xanh ngọc.','Bến thuyền ở xã Pải Lủng, đi bộ xuống khá dốc.'],
+ ['Thị trấn Mèo Vạc','town',23.1605,105.4080,'Thị trấn trung tâm phía Đông, có chợ phiên Chủ nhật.','Nghỉ đêm sau khi qua Mã Pì Lèng.'],
+ ['Chợ tình Khâu Vai','culture',23.1370,105.4620,'Chợ phong lưu họp mỗi năm một lần (27/3 âm lịch).','Ngoài dịp lễ thì chỉ là làng bình thường.'],
+ ['Làng Du Già','village',22.9180,105.1930,'Làng yên bình giữa núi, ruộng bậc thang, nhiều homestay.','Đường vào xấu, đi ban ngày.'],
+ ['Thác Du Già','nature',22.9100,105.1880,'Thác nước mát, có thể tắm vào mùa hè.','Đá trơn, cẩn thận.'],
+ ['Ruộng bậc thang Hoàng Su Phì','view',22.7360,104.6800,'Di tích danh thắng quốc gia, ruộng bậc thang người Nùng, La Chí.','Đẹp nhất tháng 5–6 (đổ nước) và 9–10 (lúa chín).'],
+ ['Cao nguyên đá Đồng Văn – Bảo tàng','culture',23.2160,105.2400,'Trung tâm thông tin công viên địa chất toàn cầu UNESCO.','Ghé để hiểu về địa chất vùng đá.']
+];
+// Cung đường vòng (Ha Giang Loop) gần đúng, dùng làm khung khi không có ảnh bản đồ
+const LOOP = [[22.8233,104.9838],[22.9715,104.9905],[23.0622,104.9958],[23.0697,105.0003],[23.0433,105.0656],[23.1065,105.108],[23.1208,105.1425],[23.182,105.1895],[23.201,105.207],[23.212,105.231],[23.2486,105.2525],[23.2786,105.3628],[23.246,105.4085],[23.1605,105.408],[23.08,105.33],[22.918,105.193],[22.86,105.08],[22.8233,104.9838]];
+const SIDE = [[23.2786,105.3628],[23.33,105.34],[23.3636,105.3164]];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me = null, filter = 'all';
+
+const map = L.map('map',{zoomControl:false}).setView([23.1,105.15],9);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
+L.polyline(LOOP,{color:'#e8483b',weight:3,opacity:.7,dashArray:'6 6'}).addTo(map).bindTooltip('Cung đường vòng Hà Giang (gần đúng)');
+L.polyline(SIDE,{color:'#e8483b',weight:3,opacity:.7,dashArray:'6 6'}).addTo(map);
+
+const markers = POI.map(([n,c,la,ln,d,t],i)=>{
+  const icon = L.divIcon({className:'',html:`<div class="pin" style="background:${CAT[c].color}"></div>`,iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]});
+  return L.marker([la,ln],{icon,title:n}).addTo(map).bindPopup(()=>popup(i));
+});
+
+function dist(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function bearing(a,b,c,d){const r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);const deg=(Math.atan2(y,x)/r+360)%360;return ['Bắc','Đông Bắc','Đông','Đông Nam','Nam','Tây Nam','Tây','Tây Bắc'][Math.round(deg/45)%8]}
+const fmt = km => km<1?Math.round(km*1000)+' m':km<10?km.toFixed(1)+' km':Math.round(km)+' km';
+
+function popup(i){
+  const [n,c,la,ln,d,t]=POI[i];
+  let extra='';
+  if(me){const k=dist(me[0],me[1],la,ln);extra=`<p><b>${fmt(k)}</b> đường chim bay, hướng ${bearing(me[0],me[1],la,ln)}</p>`}
+  const nav = navigator.onLine?`<a href="https://www.google.com/maps/dir/?api=1&destination=${la},${ln}" target="_blank" rel="noopener">Chỉ đường (Google Maps)</a>`:'<p style="color:#888">Mất mạng: dùng hướng & khoảng cách ở trên</p>';
+  return `<div class="pop"><h3>${esc(n)}</h3><p>${CAT[c].ic} ${CAT[c].name}</p><p>${esc(d)}</p><p class="tip">💡 ${esc(t)}</p>${extra}${nav}</div>`;
+}
+
+function renderFilters(){
+  const opts=[['all','Tất cả'],...Object.entries(CAT).map(([k,v])=>[k,v.ic+' '+v.name])];
+  $('filters').innerHTML=opts.map(([k,v])=>`<button data-k="${k}" class="${k===filter?'on':''}">${v}</button>`).join('');
+}
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.k;renderFilters();renderList()};
+
+function renderList(){
+  let rows=POI.map((p,i)=>({p,i,k:me?dist(me[0],me[1],p[2],p[3]):null})).filter(r=>filter==='all'||r.p[1]===filter);
+  if(me)rows.sort((a,b)=>a.k-b.k);
+  $('list').innerHTML=rows.map(({p,i,k})=>`<div class="item" data-i="${i}"><span class="dot" style="background:${CAT[p[1]].color}">${CAT[p[1]].ic}</span><span><b>${esc(p[0])}</b><small>${esc(p[4])}</small></span><span class="dist">${k==null?'':fmt(k)}</span></div>`).join('');
+  if(me){const near=rows.filter(r=>r.k<15).length;const far=rows[0]&&rows[0].k>80;
+    $('info').textContent=far?`Bạn đang cách Hà Giang khá xa (điểm gần nhất ${fmt(rows[0].k)}). Danh sách sắp theo khoảng cách.`:`${near} điểm trong bán kính 15 km. Sắp xếp gần → xa.`}
+}
+$('list').onclick=e=>{const it=e.target.closest('.item');if(!it)return;const i=+it.dataset.i;map.flyTo([POI[i][2],POI[i][3]],13,{duration:.8});markers[i].openPopup()};
+
+// GPS – hoạt động cả khi không có mạng
+let meMarker=null,first=true;
+function startGPS(){
+  if(!('geolocation' in navigator)){$('info').textContent='Thiết bị không hỗ trợ GPS.';return}
+  navigator.geolocation.watchPosition(pos=>{
+    me=[pos.coords.latitude,pos.coords.longitude];
+    if(!meMarker)meMarker=L.marker(me,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),zIndexOffset:1000}).addTo(map).bindTooltip('Bạn đang ở đây');
+    else meMarker.setLatLng(me);
+    if(first){first=false;map.setView(me,11)}
+    renderList();
+  },err=>{$('info').textContent='Chưa lấy được vị trí ('+(err.code===1?'bạn chưa cho phép GPS':'không có tín hiệu')+'). Vẫn xem được danh sách bên dưới.'},{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+}
+$('locate').onclick=()=>{if(me)map.flyTo(me,13);else{first=true;startGPS()}};
+
+// Trạng thái mạng
+function net(){const on=navigator.onLine;$('net').textContent=on?'Online':'Offline';$('net').className='chip'+(on?'':' off')}
+addEventListener('online',net);addEventListener('offline',net);net();
+
+// Tải tile cho offline
+const BBOX={n:23.42,s:22.6,w:104.55,e:105.6};
+function tilesFor(z){const x=l=>Math.floor((l+180)/360*2**z),y=a=>{const r=a*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)};const out=[];for(let i=x(BBOX.w);i<=x(BBOX.e);i++)for(let j=y(BBOX.n);j<=y(BBOX.s);j++)out.push(`https://tile.openstreetmap.org/${z}/${i}/${j}.png`);return out}
+$('dl').onclick=()=>{$('sheet').hidden=false};
+$('dlclose').onclick=()=>{$('sheet').hidden=true};
+$('dlgo').onclick=async()=>{
+  if(!('caches' in window)){$('dlmsg').textContent='Trình duyệt này không hỗ trợ lưu offline. Hãy mở app qua đường link https.';return}
+  if(!navigator.onLine){$('dlmsg').textContent='Cần có mạng để tải.';return}
+  const urls=[8,9,10,11,12].flatMap(tilesFor),c=await caches.open('hg-tiles-v1');let done=0,fail=0;
+  $('dlgo').disabled=true;
+  for(const u of urls){
+    try{if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r);else fail++;await new Promise(s=>setTimeout(s,60))}}catch{fail++}
+    done++;$('prog').style.width=(done/urls.length*100)+'%';$('dlmsg').textContent=`Đã tải ${done}/${urls.length} ô bản đồ…`;
+  }
+  $('dlmsg').textContent=fail?`Xong, ${fail} ô lỗi. Bấm tải lại để thử tiếp.`:'Xong! Bản đồ Hà Giang đã lưu trong máy.';
+  $('dlgo').disabled=false;
+};
+
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderFilters();renderList();startGPS();
+}
+</script>
+</body>
+</html>

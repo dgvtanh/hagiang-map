@@ -1,0 +1,9 @@
+{
+  "name": "Bản đồ Hà Giang",
+  "short_name": "Hà Giang",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f3b2e",
+  "theme_color": "#0f3b2e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
